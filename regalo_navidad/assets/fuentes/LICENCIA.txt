@@ -1,0 +1,5 @@
+Fuentes usadas en la página, todas con licencia SIL Open Font License 1.1 (https://openfontlicense.org)
+
+Corben: Copyright (c) 2010, 2011 Vernon Adams, con nombre reservado Corben
+Cabin: Copyright 2018 The Cabin Project Authors (https://github.com/impallari/Cabin.git)
+Playwrite CO: Copyright 2023 The Playwrite Project Authors (https://github.com/TypeTogether/Playwrite)

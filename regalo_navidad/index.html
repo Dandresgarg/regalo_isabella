@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feliz Navidad, Isabella</title>
+  <meta name="description" content="Cuatro regalos, uno para cada dimensión de tu vida.">
+  <meta name="theme-color" content="#161b33">
+
+  <!-- La página es un regalo privado: esto evita que aparezca en Google -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Vista previa al compartir por WhatsApp. Cuando publiques, cambia TU-SITIO por tu dirección de Netlify -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Feliz Navidad, Isabella">
+  <meta property="og:description" content="Cuatro regalos, uno para cada dimensión de tu vida.">
+  <meta property="og:image" content="https://TU-SITIO.netlify.app/media/navidad_banner.jpeg">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+<a class="saltar" href="#dimensiones">Saltar a los regalos</a>
+
+<!-- Dibujos que se reutilizan en la página -->
+<svg class="dibujos" aria-hidden="true" focusable="false">
+  <symbol id="logo" viewBox="-16 -58 158 164">
+    <g fill="#f3d9a0"><path d="M11.23 2.46H0V0H40V2.46H27.23V97.54H40V100H0V97.54H11.23Z"/><path d="M39.85 100H0V97.54H11.23V2.46H0V0H42Q65.38 0 77.54 12.31Q89.69 24.62 89.69 49.46Q89.69 74.31 77.62 87.15Q65.54 100 39.85 100ZM65.08 16Q58.62 2.46 39.69 2.46H27.23V97.54H36.62Q58.15 97.54 64.92 84.31Q68.46 77.54 69.69 69.62Q70.92 61.69 70.92 50Q70.92 38.31 69.62 30.46Q68.31 22.62 65.08 16Z" transform="translate(37.0)"/></g>
+    <g transform="translate(20.5 -2.5) rotate(-8) scale(.92)"><path fill="#cf2430" d="M-22-5C-21-23-14-42 2-49 16-55 33-50 42-37 47-29 50-19 50-10L43-9C41-19 36-27 28-30.5 25-31.5 22-31.5 19.5-31 23-22 24-13 24-5Z"/><path fill="#9c121c" d="M28-30.5C21-33.5 12-33 5-29 13-28 18-19 18.5-6L24-5C24-13 23-22 19.5-31 22-31.5 25-31.5 28-30.5Z"/><path fill="#e2404a" opacity=".65" d="M-22-5C-21-23-14-42 2-49-6-39-12-24-13-7Z"/><circle fill="#f7fafd" cx="47" cy="-4" r="7.6"/><path fill="#f7fafd" d="M-28 2C-31-5-26-10-20-8.5-8-13 9-13 20-8.5 26-10 31-5 28 2 27 7 22 8.5 17 6.5 6 3-7 3-17 6.5-22 8.5-27 7-28 2Z"/><path fill="#c9d6e6" d="M-28 2C-27 7-22 8.5-17 6.5-7 3 6 3 17 6.5 22 8.5 27 7 28 2 24 5 20 4.5 16 3.2 6 0-7 0-16 3.2-20 4.5-24 5-28 2Z"/></g>
+  </symbol>
+  <symbol id="bombillo" viewBox="0 0 20 32">
+    <path class="bombillo__vidrio" d="M10 7c5.5 4 7.2 9.5 5.8 15-1 4-3.3 7.2-5.8 9.3-2.5-2.1-4.8-5.3-5.8-9.3C2.8 16.5 4.5 11 10 7Z"/>
+    <path class="bombillo__brillo" d="M7.6 13.5c-1.5 2.5-1.9 5.2-1.2 8"/>
+    <rect class="bombillo__rosca" x="5.8" y="0" width="8.4" height="8" rx="1.6"/>
+  </symbol>
+  <symbol id="puntada" viewBox="0 0 12 16"><path d="M.4.6C2.1 1.1 5 3.7 5.7 6.3V15.1C4.7 13 1.7 10.5.4 9.6ZM11.6.6C9.9 1.1 7 3.7 6.3 6.3V15.1C7.3 13 10.3 10.5 11.6 9.6Z"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M12 3c-5 0-9 3.6-9 8 0 2.3 1.1 4.4 2.9 5.9L5 21l4.4-2.2c.8.2 1.7.3 2.6.3 5 0 9-3.6 9-8s-4-8.1-9-8.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- Pantalla de carga: el tiempo se cambia en js/main.js -->
+<div class="carga" id="carga" role="status">
+  <svg class="carga__logo" viewBox="-16 -58 158 164" aria-hidden="true">
+    <g class="carga__letras"><path pathLength="1" d="M11.23 2.46H0V0H40V2.46H27.23V97.54H40V100H0V97.54H11.23Z"/><path pathLength="1" d="M39.85 100H0V97.54H11.23V2.46H0V0H42Q65.38 0 77.54 12.31Q89.69 24.62 89.69 49.46Q89.69 74.31 77.62 87.15Q65.54 100 39.85 100ZM65.08 16Q58.62 2.46 39.69 2.46H27.23V97.54H36.62Q58.15 97.54 64.92 84.31Q68.46 77.54 69.69 69.62Q70.92 61.69 70.92 50Q70.92 38.31 69.62 30.46Q68.31 22.62 65.08 16Z" transform="translate(37.0)"/></g>
+    <g class="carga__gorro"><g transform="translate(20.5 -2.5) rotate(-8) scale(.92)"><path fill="#cf2430" d="M-22-5C-21-23-14-42 2-49 16-55 33-50 42-37 47-29 50-19 50-10L43-9C41-19 36-27 28-30.5 25-31.5 22-31.5 19.5-31 23-22 24-13 24-5Z"/><path fill="#9c121c" d="M28-30.5C21-33.5 12-33 5-29 13-28 18-19 18.5-6L24-5C24-13 23-22 19.5-31 22-31.5 25-31.5 28-30.5Z"/><path fill="#e2404a" opacity=".65" d="M-22-5C-21-23-14-42 2-49-6-39-12-24-13-7Z"/><circle fill="#f7fafd" cx="47" cy="-4" r="7.6"/><path fill="#f7fafd" d="M-28 2C-31-5-26-10-20-8.5-8-13 9-13 20-8.5 26-10 31-5 28 2 27 7 22 8.5 17 6.5 6 3-7 3-17 6.5-22 8.5-27 7-28 2Z"/><path fill="#c9d6e6" d="M-28 2C-27 7-22 8.5-17 6.5-7 3 6 3 17 6.5 22 8.5 27 7 28 2 24 5 20 4.5 16 3.2 6 0-7 0-16 3.2-20 4.5-24 5-28 2Z"/></g></g>
+  </svg>
+  <div class="carga__tejido" aria-hidden="true"><i></i></div>
+  <p class="carga__texto">Envolviendo tus regalos</p>
+</div>
+
+<header class="barra">
+  <div class="contenedor barra__fila">
+    <a class="barra__logo" href="#inicio" aria-label="I y D, volver al inicio"><svg aria-hidden="true"><use href="#logo"/></svg></a>
+    <nav class="luces" aria-label="Regalos por dimensión">
+      <a class="luz" data-luz="fisico" href="#fisico"><svg aria-hidden="true"><use href="#bombillo"/></svg><span>Físico</span></a>
+      <a class="luz" data-luz="mental" href="#mental"><svg aria-hidden="true"><use href="#bombillo"/></svg><span>Mental</span></a>
+      <a class="luz" data-luz="expresivo" href="#expresivo"><svg aria-hidden="true"><use href="#bombillo"/></svg><span>Expresivo</span></a>
+      <a class="luz" data-luz="ocupacional" href="#ocupacional"><svg aria-hidden="true"><use href="#bombillo"/></svg><span>Ocupacional</span></a>
+    </nav>
+    <a class="barra__contacto" href="#contacto"><svg aria-hidden="true"><use href="#chat"/></svg><span>Contacto</span></a>
+  </div>
+</header>
+
+<main>
+
+  <!-- Banner -->
+  <section class="portada" id="inicio">
+    <img class="portada__foto" src="media/navidad_banner.jpeg" width="1152" height="864" fetchpriority="high"
+         alt="Andy e Isabella abrazados junto al árbol de Navidad, con sacos navideños iguales">
+    <canvas class="portada__nieve" aria-hidden="true"></canvas>
+    <div class="contenedor portada__texto">
+      <h1>Feliz Navidad, Isabella</h1>
+      <p>Este año no elegí tus regalos al azar. Son cuatro, uno para cada dimensión de tu vida.</p>
+      <a class="boton" href="#dimensiones">Ir a mis regalos</a>
+    </div>
+  </section>
+
+  <!-- Las cuatro dimensiones -->
+  <section class="dimensiones" id="dimensiones">
+    <div class="contenedor">
+      <div class="dimensiones__texto">
+        <h2>Cuatro dimensiones, un regalo para cada una</h2>
+        <div>
+          <p>Creo firmemente que el ser humano se divide en cuatro dimensiones: física, mental, expresiva y ocupacional. Para estar bien hay que cuidarlas todas, así que busqué un regalo para cada una de las tuyas.</p>
+          <p>Están envueltos y en orden. Ábrelos uno a uno.</p>
+        </div>
+      </div>
+      <ul class="muestras">
+        <li><a class="muestra" data-dim="fisico" href="#fisico"><i aria-hidden="true"></i><strong>Físico</strong><span>Tu cuerpo, tu fuerza y tu energía.</span></a></li>
+        <li><a class="muestra" data-dim="mental" href="#mental"><i aria-hidden="true"></i><strong>Mental</strong><span>Lo que piensas y lo que crees de ti.</span></a></li>
+        <li><a class="muestra" data-dim="expresivo" href="#expresivo"><i aria-hidden="true"></i><strong>Expresivo</strong><span>Tu voz, tu música y lo que sientes.</span></a></li>
+        <li><a class="muestra" data-dim="ocupacional" href="#ocupacional"><i aria-hidden="true"></i><strong>Ocupacional</strong><span>Tu profesión y lo que sabes hacer.</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Regalo 1: físico, morado -->
+  <section class="regalo regalo--fisico" id="fisico" data-dim="fisico" data-boton="Abrir regalo">
+    <div class="contenedor regalo__rejilla">
+      <div class="regalo__intro">
+        <h2>Físico</h2>
+        <p>Es la dimensión de tu cuerpo: la fuerza, la energía y las ganas con las que llegas a entrenar.</p>
+      </div>
+      <div class="regalo__cajas">
+        <figure class="caja">
+          <img src="media/creatina.jpeg" width="864" height="1152" loading="lazy" decoding="async"
+               alt="Tarro de creatina monohidratada MuscleTech Platinum en un gimnasio con luces moradas">
+        </figure>
+      </div>
+      <div class="regalo__detalle">
+        <div class="regalo__contenido"><div>
+          <h3>Creatina para entrenar duro</h3>
+          <p>Es creatina monohidratada, uno de los suplementos deportivos más estudiados. Tus músculos la usan para recargar energía en los esfuerzos cortos e intensos: esa última serie, esa repetición que ya no querías hacer.</p>
+          <h4>Lo que puede hacer por tu entrenamiento</h4>
+          <ul class="lista">
+            <li>Más rendimiento en las series pesadas y los movimientos explosivos.</li>
+            <li>Más fuerza y masa muscular, siempre que la acompañes con el gym.</li>
+            <li>Mejor recuperación entre una sesión y la siguiente.</li>
+          </ul>
+          <p>El truco es la constancia: tómala como indica el tarro y acompáñala con buena agua.</p>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Regalo 2: mental, verde -->
+  <section class="regalo regalo--mental" id="mental" data-dim="mental" data-boton="Abrir regalos">
+    <div class="contenedor regalo__rejilla">
+      <div class="regalo__intro">
+        <h2>Mental</h2>
+        <p>Es la dimensión de lo que piensas, lo que crees y cómo te hablas por dentro. Aquí hay dos paquetes.</p>
+      </div>
+      <div class="regalo__cajas">
+        <figure class="caja">
+          <img src="media/libro_1.jpeg" width="864" height="1152" loading="lazy" decoding="async"
+               alt="Libro Deja de ser tú, de Joe Dispenza, sobre una mesa de madera">
+        </figure>
+        <figure class="caja">
+          <img src="media/libro_2.jpeg" width="864" height="1152" loading="lazy" decoding="async"
+               alt="Libro El placebo eres tú, de Joe Dispenza, sobre una mesa de madera">
+        </figure>
+        <div class="regalo__contenido"><div>
+          <h4>Deja de ser tú</h4>
+          <p>Su idea es que buena parte de lo que llamamos personalidad son hábitos: los mismos pensamientos, las mismas emociones, las mismas reacciones. Explica cómo se forman y te lleva, paso a paso, por una meditación para empezar a cambiarlos.</p>
+          <p class="resena"><strong>4,1 de 5 en Goodreads</strong>, con casi 40.000 calificaciones. Quienes lo recomiendan lo encuentran práctico y dicen que les cambió la forma de ver su vida.</p>
+        </div></div>
+        <div class="regalo__contenido"><div>
+          <h4>El placebo eres tú</h4>
+          <p>¿Por qué alguien puede sentirse mejor con una pastilla que no tiene nada? El libro recorre la historia y la ciencia del efecto placebo, y desde ahí te pregunta cuánto pesan tus creencias en cómo te sientes.</p>
+          <p class="resena"><strong>4,2 de 5 en Goodreads</strong>, con más de 15.000 calificaciones. A sus lectores los inspira, y les gusta que explique de forma sencilla el poder de las creencias.</p>
+        </div></div>
+      </div>
+      <div class="regalo__detalle">
+        <div class="regalo__contenido"><div>
+          <h3>Por qué estos dos libros</h3>
+          <p>Los dos son de Joe Dispenza y entrenan lo mismo: darte cuenta de un pensamiento, hacer una pausa y elegir otro. Así se fortalece la mente, igual que un músculo.</p>
+          <p>Y como el camino es la meditación, el silencio y la gratitud, también alimentan la parte espiritual.</p>
+          <p>Si no sabes por cuál empezar, <cite>Deja de ser tú</cite> salió primero.</p>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Regalo 3: expresivo, azul rey -->
+  <section class="regalo regalo--expresivo" id="expresivo" data-dim="expresivo" data-boton="Abrir regalo">
+    <div class="contenedor regalo__rejilla">
+      <div class="regalo__intro">
+        <h2>Expresivo</h2>
+        <p>Es la dimensión de lo que llevas dentro y necesita salir: tu voz, tu música, tu forma de decir lo que sientes.</p>
+      </div>
+      <div class="regalo__cajas">
+        <figure class="caja">
+          <img src="media/audifonos.jpeg" width="864" height="1152" loading="lazy" decoding="async"
+               alt="Audífonos JBL Tune negros sobre un escritorio, junto a un computador portátil">
+        </figure>
+      </div>
+      <div class="regalo__detalle">
+        <div class="regalo__contenido"><div>
+          <h3>Audífonos JBL Tune 680NC</h3>
+          <p>Amas cantar, amas la música y hace rato querías unos audífonos. Estos van a ser tu cabina de ensayo: vas a oír lo que el parlante del celular se traga, como la respiración antes del coro, la segunda voz o el bajo. Quien escucha así, canta distinto.</p>
+          <ul class="lista">
+            <li>Cancelación de ruido que se adapta a donde estés, para que solo quede la música.</li>
+            <li>Hasta 76 horas de batería, o 50 con la cancelación encendida.</li>
+            <li>Cinco minutos de carga alcanzan para unas cinco horas.</li>
+          </ul>
+          <div class="volumen">
+            <div class="volumen__barras" role="img" aria-label="Volumen recomendado: hasta el 60 por ciento del máximo">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <b>60&nbsp;%</b>
+            </div>
+            <div>
+              <h4>Una sola condición: cuida el volumen</h4>
+              <p>La Organización Mundial de la Salud recomienda no pasar del 60&nbsp;% del máximo. Tus oídos también son tu instrumento, y los quiero sanos por muchos años.</p>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Regalo 4: ocupacional, dorado -->
+  <section class="regalo regalo--ocupacional" id="ocupacional" data-dim="ocupacional" data-boton="Abrir regalo">
+    <div class="contenedor regalo__rejilla">
+      <div class="regalo__intro">
+        <h2>Ocupacional</h2>
+        <p>Es la dimensión de tu profesión: lo que estudiaste, lo que haces cada día y lo que quieres seguir aprendiendo.</p>
+      </div>
+      <div class="regalo__cajas">
+        <figure class="caja caja--ancha">
+          <img src="media/udemy_curso.jpeg" width="1248" height="832" loading="lazy" decoding="async"
+               alt="Tarjeta de regalo de Udemy para el curso Aprende QGIS desde cero, un SIG de código libre, con su código de acceso">
+        </figure>
+      </div>
+      <div class="regalo__detalle">
+        <div class="regalo__contenido"><div>
+          <h3>Curso de SIG: Aprende QGIS desde cero</h3>
+          <p>Eres ingeniera catastral y geodesta, y llevas casi tres años dedicada a los avalúos. Me has contado que se te han olvidado cositas de SIG y que las quieres recordar. Creo que este curso es un buen inicio: arranca desde la instalación y avanza a tu ritmo.</p>
+        </div></div>
+      </div>
+      <div class="regalo__extra regalo__contenido"><div>
+        <div>
+          <h4>Lo que vas a repasar</h4>
+          <ul class="lista lista--triple">
+            <li>Capas vectoriales y ráster</li>
+            <li>Sistemas de coordenadas</li>
+            <li>Cortar, disolver y buffer</li>
+            <li>Consultas por atributos y localización</li>
+            <li>Interpolación, pendientes y sombras</li>
+            <li>Diseño y exportación de mapas</li>
+          </ul>
+        </div>
+        <div>
+          <p>Tu código está en la tarjeta: ingrésalo al momento de pagar.</p>
+          <a class="boton" href="https://www.udemy.com/course/aprende-qgis-desde-cero-un-sig-de-codigo-libre/" target="_blank" rel="noopener">Ver el curso en Udemy</a>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section class="contacto" id="contacto">
+    <div class="contenedor contacto__rejilla">
+      <div>
+        <h2>Cuéntame cuál te gustó más</h2>
+        <p id="pendientes" aria-live="polite">Quiero saber qué pensaste de cada uno.</p>
+        <a class="boton" href="https://wa.me/573058518131?text=%C2%A1Ya%20abr%C3%AD%20mis%20regalos%21%20%F0%9F%8E%81" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#chat"/></svg>Escribirle a Andy por WhatsApp</a>
+      </div>
+      <div class="parche" role="img" aria-label="Tejido navideño con la letra I, un corazón y la letra D"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <svg class="pie__logo" aria-hidden="true"><use href="#logo"/></svg>
+    <p>-Feliz navidad, con Amor Andy ♥️</p>
+  </div>
+</footer>
+
+<!-- Envoltura de cada regalo: main.js la copia encima de cada foto -->
+<template id="envoltura">
+  <div class="envoltura" aria-hidden="true">
+    <div class="papel papel--izq"></div>
+    <div class="papel papel--der"></div>
+    <div class="cinta cinta--v"></div>
+    <div class="cinta cinta--h"></div>
+    <div class="etiqueta"><span>Para Isabella</span><span>de Andy</span></div>
+    <svg class="mono" viewBox="0 0 200 136">
+      <path class="mono__cola" d="M94 60C84 84 68 106 46 124L68 122 78 134C94 112 103 88 106 64Z"/>
+      <path class="mono__cola" d="M106 60C116 84 132 106 154 124L132 122 122 134C106 112 97 88 94 64Z"/>
+      <path class="mono__lazo" d="M100 58C84 28 42 2 18 16-2 28 6 62 30 72 54 80 84 72 100 58Z"/>
+      <path class="mono__lazo" d="M100 58C116 28 158 2 182 16 202 28 194 62 170 72 146 80 116 72 100 58Z"/>
+      <path class="mono__fondo" d="M96 58C80 42 52 28 36 34 24 39 28 54 42 58 60 63 82 62 96 58Z"/>
+      <path class="mono__fondo" d="M104 58C120 42 148 28 164 34 176 39 172 54 158 58 140 63 118 62 104 58Z"/>
+      <path class="mono__nudo" d="M86 47C90 43 110 43 114 47 118 53 118 65 114 71 110 75 90 75 86 71 82 65 82 53 86 47Z"/>
+    </svg>
+  </div>
+</template>
+
+</body>
+</html>
